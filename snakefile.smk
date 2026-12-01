@@ -745,30 +745,29 @@ if config["classifier"] == "vsearch":
                 expand("counts/barcode_{barcode}.tsv", barcode=barcodes)
             output:
                 "results/species_count_matrix.tsv"
+            params:
+                rank = rank
             run:
                 dfs = []
                 for file in input:
-                        barcode = os.path.basename(file).replace("barcode_", "").replace(".tsv", "")
-                        try:
-                                df = pd.read_csv(file, sep="\t")
-                                if df.empty:
-                                        continue
-                                if "species" not in df.columns:
-                                        print(f"Warning: 'species' column not found in {file}")
-                                        print(f"Columns: {df.columns.tolist()}")
-                                        continue
-                                count_col = [c for c in df.columns if c != "species"][0]
-                                df = df.groupby("species", as_index=True)[count_col].sum().to_frame()
-                                df.columns = [barcode]
-                                dfs.append(df)
-                        except Exception as e:
-                                print(f"Warning: Error reading {file}: {e}")
-                                continue
+                    barcode = os.path.basename(file).replace("barcode_", "").replace(".tsv", "")
+                    try:
+                        df = pd.read_csv(file, sep="\t")
+                        if df.empty or len(df.columns) < 2:
+                            continue
+                        tax_col, count_col = df.columns[0], df.columns[1]
+                        df = df.groupby(tax_col, as_index=True)[count_col].sum().to_frame()
+                        df.columns = [barcode]
+                        dfs.append(df)
+                    except Exception as e:
+                        print(f"Warning: Error reading {file}: {e}")
+                        continue
 
                 os.makedirs(os.path.dirname(output[0]), exist_ok=True)
                 if dfs:
-                        combined = pd.concat(dfs, axis=1, sort=True).fillna(0).astype(int)
-                        combined.to_csv(output[0], sep="\t")
+                    combined = pd.concat(dfs, axis=1, sort=True).fillna(0).astype(int)
+                    combined.index.name = params.rank
+                    combined.to_csv(output[0], sep="\t")
                 else:
-                        with open(output[0], "w") as f:
-                                f.write("species\n")
+                    with open(output[0], "w") as f:
+                        f.write(f"{params.rank}\n")
