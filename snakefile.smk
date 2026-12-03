@@ -170,19 +170,19 @@ if config.get("custom_database", None) is False:
 
     if config["classifier"] == "emu":
         if config["group"] == "16S_bac":
-            url = "https://data.yoda.wur.nl:9443/vault-ezpore-databases/research-ezpore-databases%5B1775135113%5D/original/16S_bacteria_emu/16S_bac_emu.zip"
+            url = "https://data.yoda.wur.nl:9443/vault-ezpore-databases/research-ezpore-databases%5B1796296749%5D/original/16S_bacteria_emu/16S_bac_emu.zip"
         elif config["group"] == "ITS_fun":
-            url = ""
+            url = "https://data.yoda.wur.nl:9443/vault-ezpore-databases/research-ezpore-databases%5B1796296749%5D/original/ITS_fungus_emu/ITS_fun_emu.zip"
         elif config["group"] == "18S_nem":
-            url = ""
+            url = "https://data.yoda.wur.nl:9443/vault-ezpore-databases/research-ezpore-databases%5B1796296749%5D/original/18S_nematoda_emu/18S_nem_emu.zip"
 
     elif config["classifier"] == "vsearch":
         if config["group"] == "16S_bac":
-            url = ""
+            url = "https://data.yoda.wur.nl:9443/vault-ezpore-databases/research-ezpore-databases%5B1796296749%5D/original/16S_bacteria_vsearch/16S_bac_vsearch.zip"
         elif config["group"] == "ITS_fun":
-            url = "https://data.yoda.wur.nl:9443/vault-ezpore-databases/research-ezpore-databases%5B1775135113%5D/original/ITS_fungus_vsearch/ITS_fun_vsearch.zip"
+            url = "https://data.yoda.wur.nl:9443/vault-ezpore-databases/research-ezpore-databases%5B1796296749%5D/original/ITS_fungus_vsearch/ITS_fun_vsearch.zip"
         elif config["group"] == "18S_nem":
-            url = "https://data.yoda.wur.nl:9443/vault-ezpore-databases/research-ezpore-databases%5B1775135113%5D/original/18S_nematoda_vsearch/18S_nem_vsearch.zip"
+            url = "https://data.yoda.wur.nl:9443/vault-ezpore-databases/research-ezpore-databases%5B1796296749%5D/original/18S_nematoda_vsearch/18S_nem_vsearch.zip"
 
     def get_database_output():
         if config["classifier"] == "emu":
